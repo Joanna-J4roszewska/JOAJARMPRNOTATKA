@@ -1,0 +1,92 @@
+Model (Produkt.java):
+
+Java
+
+public class Produkt {
+    private String id;
+    private String nazwa;
+    private double cena; // <--- Uwaga, liczba z przecinkiem
+    private int ilosc;   // <--- Uwaga, liczba całkowita
+
+    // Konstruktor, gettery, settery...
+    // Setter do ceny:
+    public void setCena(double cena) {
+        this.cena = cena;
+    }
+}
+Service (ShopService.java):
+
+Java
+
+public void zmienCene(String id, double nowaCena) {
+    Optional<Produkt> p = storage.findById(id);
+    if(p.isPresent()) {
+        p.get().setCena(nowaCena); // Prosta podmiana liczby
+    }
+}
+Scenariusz 2: Dziekanat / Studenci (Usuwanie z listy)
+W Twoich kodach tylko dodajemy (add). Mogą poprosić o usunięcie studenta, który np. zrezygnował.
+
+Storage (StudentStorage.java):
+
+Java
+
+// Metoda do usuwania
+public void usunStudenta(Student s) {
+    listaStudentow.remove(s); // .remove() to gotowa metoda listy
+}
+Service (StudentService.java):
+
+Java
+
+public void wyrzucStudenta(String id) {
+    Optional<Student> s = storage.findById(id);
+    if(s.isPresent()) {
+        storage.usunStudenta(s.get()); // Znajdujemy i usuwamy
+        System.out.println("Usunięto studenta: " + id);
+    }
+}
+Scenariusz 3: Biblioteka (Logika boolean - Prawda/Fałsz)
+Mogą chcieć pola czyWypozyczona (true/false) zamiast statusu słownego.
+
+Model (Ksiazka.java):
+
+Java
+
+public class Ksiazka {
+    private String id;
+    private boolean czyWypozyczona; // true albo false
+
+    // Setter
+    public void setCzyWypozyczona(boolean stan) {
+        this.czyWypozyczona = stan;
+    }
+}
+Service (LibraryService.java):
+
+Java
+
+public void wypozycz(String id) {
+    Optional<Ksiazka> k = storage.findById(id);
+    if(k.isPresent()) {
+        // Ustawiamy na true (że wypożyczona)
+        k.get().setCzyWypozyczona(true); 
+    }
+}
+
+ To tylko ZMIANA NAZW.
+
+Jeśli każą robić Bank -> Announcment zamieniasz na Konto, a status na saldo.
+
+Jeśli każą robić Przychodnię -> Announcment to Pacjent, a pracownik to Lekarz.
+
+Jeśli każą robić Hotel -> Announcment to Pokoj, a id to numerPokoju.
+
+Mechanizm Storage -> Service -> Test jest ZAWSZE ten sam.
+
+Kopiujesz kod Zgłoszeń.
+
+Robisz Refactor -> Rename (Zmiana nazwy) na klasach.
+
+Zmieniasz nazwy pól w środku.
+
